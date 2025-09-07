@@ -1,0 +1,479 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.font-mono {
+  font-family: 'Geist Mono', 'SF Mono', Monaco, Inconsolata, 'Roboto Mono', 'Source Code Pro', monospace;
+}
+
+/* GitHub Theme Base Styles */
+:root {
+  --color-canvas-default: theme('colors.github-light.canvas-default');
+  --color-canvas-overlay: theme('colors.github-light.canvas-overlay');
+  --color-canvas-inset: theme('colors.github-light.canvas-inset');
+  --color-canvas-subtle: theme('colors.github-light.canvas-subtle');
+  --color-border-default: theme('colors.github-light.border-default');
+  --color-border-muted: theme('colors.github-light.border-muted');
+  --color-border-subtle: theme('colors.github-light.border-subtle');
+  --color-fg-default: theme('colors.github-light.fg-default');
+  --color-fg-muted: theme('colors.github-light.fg-muted');
+  --color-fg-subtle: theme('colors.github-light.fg-subtle');
+  --color-accent-fg: theme('colors.github-light.accent-fg');
+  --color-accent-emphasis: theme('colors.github-light.accent-emphasis');
+  --color-success-fg: theme('colors.github-light.success-fg');
+  --color-success-emphasis: theme('colors.github-light.success-emphasis');
+  --color-danger-fg: theme('colors.github-light.danger-fg');
+  --color-danger-emphasis: theme('colors.github-light.danger-emphasis');
+  --color-warning-fg: theme('colors.github-light.warning-fg');
+  --color-warning-emphasis: theme('colors.github-light.warning-emphasis');
+}
+
+.dark {
+  --color-canvas-default: theme('colors.github.canvas-default');
+  --color-canvas-overlay: theme('colors.github.canvas-overlay');
+  --color-canvas-inset: theme('colors.github.canvas-inset');
+  --color-canvas-subtle: theme('colors.github.canvas-subtle');
+  --color-border-default: theme('colors.github.border-default');
+  --color-border-muted: theme('colors.github.border-muted');
+  --color-border-subtle: theme('colors.github.border-subtle');
+  --color-fg-default: theme('colors.github.fg-default');
+  --color-fg-muted: theme('colors.github.fg-muted');
+  --color-fg-subtle: theme('colors.github.fg-subtle');
+  --color-accent-fg: theme('colors.github.accent-fg');
+  --color-accent-emphasis: theme('colors.github.accent-emphasis');
+  --color-success-fg: theme('colors.github.success-fg');
+  --color-success-emphasis: theme('colors.github.success-emphasis');
+  --color-danger-fg: theme('colors.github.danger-fg');
+  --color-danger-emphasis: theme('colors.github.danger-emphasis');
+  --color-warning-fg: theme('colors.github.warning-fg');
+  --color-warning-emphasis: theme('colors.github.warning-emphasis');
+}
+
+/* GitHub Theme Utility Classes */
+.bg-canvas-default { background-color: var(--color-canvas-default); }
+.bg-canvas-overlay { background-color: var(--color-canvas-overlay); }
+.bg-canvas-inset { background-color: var(--color-canvas-inset); }
+.bg-canvas-subtle { background-color: var(--color-canvas-subtle); }
+
+.border-default { border-color: var(--color-border-default); }
+.border-muted { border-color: var(--color-border-muted); }
+.border-subtle { border-color: var(--color-border-subtle); }
+
+.text-fg-default { color: var(--color-fg-default); }
+.text-fg-muted { color: var(--color-fg-muted); }
+.text-fg-subtle { color: var(--color-fg-subtle); }
+
+.text-accent { color: var(--color-accent-fg); }
+.bg-accent { background-color: var(--color-accent-emphasis); }
+.text-success { color: var(--color-success-fg); }
+.bg-success { background-color: var(--color-success-emphasis); }
+.text-danger { color: var(--color-danger-fg); }
+.bg-danger { background-color: var(--color-danger-emphasis); }
+.text-warning { color: var(--color-warning-fg); }
+.bg-warning { background-color: var(--color-warning-emphasis); }
+
+/* Custom glitch effect */
+@keyframes glitch {
+  0% { transform: translate(0px, 0px) skew(0deg); }
+  10% { transform: translate(-2px, -1px) skew(0deg); }
+  20% { transform: translate(2px, 1px) skew(0deg); }
+  30% { transform: translate(-1px, -2px) skew(1deg); }
+  40% { transform: translate(1px, 2px) skew(0deg); }
+  50% { transform: translate(-1px, 1px) skew(-1deg); }
+  60% { transform: translate(2px, -1px) skew(0deg); }
+  70% { transform: translate(-2px, 2px) skew(1deg); }
+  80% { transform: translate(1px, -2px) skew(0deg); }
+  90% { transform: translate(-1px, 1px) skew(-1deg); }
+  100% { transform: translate(0px, 0px) skew(0deg); }
+}
+
+.glitch {
+  animation: glitch 0.3s ease-in-out;
+}
+
+/* Typewriter effect */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid theme('colors.github.success-fg');
+  white-space: nowrap;
+  animation: typewriter 3s steps(40, end), blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { border-color: transparent; }
+  50% { border-color: theme('colors.github.success-fg'); }
+}
+
+/* Custom scrollbar for code blocks */
+pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-default) var(--color-canvas-subtle);
+  overflow-anchor: none;
+}
+
+pre::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: var(--color-canvas-subtle);
+}
+
+pre::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-default);
+  border-radius: 4px;
+  border: 2px solid transparent;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-border-muted);
+}
+
+pre::-webkit-scrollbar-corner {
+  background: var(--color-canvas-subtle);
+}
+
+/* Code preview container styles */
+.code-preview-container {
+  height: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.code-preview-container pre {
+  height: 100%;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* Hover glow effects */
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(47, 129, 247, 0.3);
+}
+
+/* Neon button effects */
+.neon-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.neon-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.neon-button:hover::before {
+  left: 100%;
+}
+
+/* Terminal cursor */
+.terminal-cursor::after {
+  content: '█';
+  color: var(--color-success-fg);
+  animation: blink 1s infinite;
+}
+
+/* Responsive font sizes */
+@media (max-width: 768px) {
+  .text-6xl { font-size: 3rem; }
+  .text-8xl { font-size: 4rem; }
+}
+
+/* Custom selection color */
+::selection {
+  background-color: var(--color-accent-emphasis);
+  color: var(--color-fg-on-emphasis);
+}
+
+::-moz-selection {
+  background-color: var(--color-accent-emphasis);
+  color: var(--color-fg-on-emphasis);
+}
+
+/* Dark mode transitions */
+* {
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+/* Fullscreen modal styles */
+.fullscreen-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: var(--color-canvas-default);
+  overflow: auto;
+}
+
+.fullscreen-modal .code-container {
+  min-height: 100vh;
+  background: var(--color-canvas-inset);
+}
+
+/* Code block enhancements */
+.code-block {
+  background: var(--color-canvas-inset);
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.code-header {
+  background: var(--color-canvas-subtle);
+  border-bottom: 1px solid var(--color-border-default);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.code-content {
+  padding: 16px;
+  overflow-x: auto;
+  font-family: 'Geist Mono', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-fg-default);
+}
+
+/* Line numbers */
+.line-numbers {
+  color: var(--color-fg-muted);
+  user-select: none;
+  margin-right: 16px;
+  text-align: right;
+  min-width: 40px;
+}
+
+/* GitHub-themed Code Editor */
+.code-editor-container {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.code-editor-header {
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.code-editor-content {
+  position: relative;
+  min-height: 500px;
+}
+
+/* Custom scrollbar styles for code blocks */
+pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-default) var(--color-canvas-subtle);
+}
+
+pre::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: var(--color-canvas-subtle);
+}
+
+pre::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-default);
+  border-radius: 4px;
+  border: 2px solid transparent;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-border-muted);
+}
+
+pre::-webkit-scrollbar-corner {
+  background: var(--color-canvas-subtle);
+}
+
+/* Ensure scrollbars are always at the bottom and right */
+pre {
+  overflow-anchor: none;
+}
+
+/* Confetti animation for reward success */
+@keyframes fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(400px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #3fb950;
+  animation: fall 3s linear forwards;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Responsive card fixes */
+@media (max-width: 640px) {
+  .card-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .card-footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* Responsive modal fixes */
+@media (max-width: 640px) {
+  .modal-content {
+    padding: 1rem;
+  }
+  
+  .modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .modal-footer {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+  
+  .modal-body {
+    padding: 1rem 0;
+  }
+  
+  .modal-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* Fix for long text in modals */
+.break-words {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Fix for long titles */
+.truncate-title {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fix for responsive tables */
+@media (max-width: 768px) {
+  .responsive-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Fix for responsive forms */
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fix for long titles and descriptions */
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Ensure content doesn't overflow containers */
+.overflow-wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
+/* Responsive padding adjustments */
+@media (max-width: 640px) {
+  .p-responsive {
+    padding: 1rem;
+  }
+  
+  .px-responsive {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .py-responsive {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+/* Card layout standardization */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content {
+  flex-grow: 1;
+}
+
+.card-footer {
+  margin-top: auto;
+}
+
+/* Fixed height code preview */
+.code-preview-fixed-height {
+  height: 100px;
+  overflow: hidden;
+}
